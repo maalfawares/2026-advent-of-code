@@ -2,12 +2,14 @@ const sampleInput = [105,220,455,143,926,317,556,436,869,779,492,964,877,701,299
 
 const getTopThreeAndMultiple = (l:number[]) => {
     let mapOccurences = createMap(sampleInput);
-    let sortedMap = sortMapByValue(mapOccurences);
-    let total = 1;
-    for (const num of sortedMap){
-        total *= num;
-    }
-    return total;
+    let sortedMapIntoList = sortMapByValue(mapOccurences, true);
+    return getMultiple(sortedMapIntoList)
+}
+
+const getBottomThreeAndMultiple = (l:number[]) => {
+    let mapOccurences = createMap(sampleInput);
+    let sortedMapIntoList = sortMapByValue(mapOccurences, false);
+    return getMultiple(sortedMapIntoList)
 }
 
 const createMap = (list: any) => { 
@@ -18,11 +20,20 @@ const createMap = (list: any) => {
     return countMap;
 }
 
-const sortMapByValue = (map: Map<number, number>) => {
+const sortMapByValue = (map: Map<number, number>, desc:boolean) => {
     return Array.from(map.entries())
-            .sort((a, b) => b[1] - a[1])
+            .sort((a, b) => desc ? (b[1] - a[1]) : (a[1] - b[1]))
             .slice(0, 3)
             .map(entry => entry[0]);
 }
 
+const getMultiple = (listOfThree:number[]) => {
+    let total = 1;
+    for (const num of listOfThree){
+        total *= num;
+    }
+    return total;
+}
+
 console.log(getTopThreeAndMultiple(sampleInput))
+console.log(getBottomThreeAndMultiple(sampleInput))
